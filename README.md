@@ -94,8 +94,9 @@ output/
 # Defensive Education
 This framework is designed to teach Defensive Security. Each payload includes :
 - **Bypass Logic** : Why certain filters or WAFs might fail to catch the pattern.
-- **Defense:**: Recommended mitigations such as parameterized queries, input validation, and contextual output encoding.
+- **Defense:** Recommended mitigations such as parameterized queries, input validation, and contextual output encoding.
 
 # Ethical Disclaimer
 This tool is developed strictly for educational, defensive, and authorized penetration testing. Unauthorized use against targets without written permission is prohibited and may violate local and international cybercrime laws.
 - **Aligned with:** OWASP Code of Ethics.
+
