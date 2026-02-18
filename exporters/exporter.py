@@ -1,73 +1,144 @@
-"""
-Exporter Module - Placeholder
-Export payloads to various file formats
 
-TODO: Implement export functions:
-- JSON export
-- TXT export
-- CSV export
-- HTML report export
+"""
+Export System Module
+Handles exporting payload templates into different formats.
+
+Supported Formats:
+- JSON
+- TXT
+- Burp (simulation)
+- ZAP (simulation)
+
+
 """
 
 import json
+import os
+from datetime import datetime
 
+
+# ===============================
+# Main Export Controller
+# ===============================
 
 def export_to_file(payloads, filepath, args):
     """
-    Export payloads to file
-    
-    Args:
-        payloads: List of payloads (strings or dicts)
-        filepath: Path to output file
-        args: Command-line arguments
+    Controls export type selection
     """
-    
-    export_format = args.export
-    
-    if export_format == 'json':
-        export_json(payloads, filepath, args)
-    
-    elif export_format == 'txt':
+
+    export_type = args.export.lower()
+
+    if export_type == "json":
+        export_json(payloads, filepath)
+
+    elif export_type == "txt":
         export_txt(payloads, filepath)
-    
-    elif export_format == 'csv':
-        export_csv(payloads, filepath)
-    
-    elif export_format == 'html':
-        export_html(payloads, filepath, args)
+
+    elif export_type == "burp":
+        export_burp(payloads, filepath)
+
+    elif export_type == "zap":
+        export_zap(payloads, filepath)
+
+    else:
+        raise ValueError("Unsupported export format")
 
 
-def export_json(payloads, filepath, args):
-    """Export to JSON format"""
-    
+# ===============================
+# JSON Export
+# ===============================
+
+def export_json(payloads, filepath):
+    """
+    Export payloads as structured JSON
+    """
+
     data = {
-        'module': args.module,
-        'timestamp': __import__('datetime').datetime.now().isoformat(),
-        'encoding': args.encode if args.encode else None,
-        'count': len(payloads),
-        'payloads': payloads
+        "generated_at": datetime.now().isoformat(),
+        "total_payloads": len(payloads),
+        "payloads": payloads,
+        "disclaimer": "This file contains educational payload templates for authorized testing only."
     }
-    
-    with open(filepath, 'w', encoding='utf-8') as f:
-        json.dump(data, f, indent=2, ensure_ascii=False)
 
+    with open(filepath, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=4)
+
+
+# ===============================
+# TXT Export (Readable Catalog)
+# ===============================
 
 def export_txt(payloads, filepath):
-    """Export to TXT format"""
-    
-    with open(filepath, 'w', encoding='utf-8') as f:
+    """
+    Export payloads as readable text catalog
+    """
+
+    with open(filepath, "w", encoding="utf-8") as f:
+
+        f.write("PAYLOAD TEMPLATE CATALOG\n")
+        f.write("=" * 70 + "\n")
+        f.write(f"Generated At : {datetime.now()}\n")
+        f.write(f"Total Payloads: {len(payloads)}\n")
+        f.write("=" * 70 + "\n\n")
+
         for idx, payload in enumerate(payloads, 1):
+
             if isinstance(payload, dict):
-                f.write(f"[{idx}] {payload['payload']}\n")
+                payload_str = payload.get("payload", "")
+                context = payload.get("context", "")
+                description = payload.get("description", "")
+                module = payload.get("module", "")
             else:
-                f.write(f"[{idx}] {payload}\n")
+                payload_str = str(payload)
+                context = ""
+                description = ""
+                module = ""
+
+            f.write(f"[{idx:02d}] {payload_str}\n")
+
+            if module:
+                f.write(f"     Module : {module}\n")
+            if context:
+                f.write(f"     Context: {context}\n")
+            if description:
+                f.write(f"     Info   : {description}\n")
+
+            f.write("-" * 70 + "\n")
+
+        f.write("\nDISCLAIMER: Educational and authorized testing use only.\n")
 
 
-def export_csv(payloads, filepath):
-    """Export to CSV format - TODO: Implement"""
-    pass
+# ===============================
+# Burp Suite Export (Simulation)
+# ===============================
+
+def export_burp(payloads, filepath):
+    """
+    Export payload list compatible with
+    Burp Suite Intruder payload import.
+    """
+
+    with open(filepath, "w", encoding="utf-8") as f:
+        for payload in payloads:
+            if isinstance(payload, dict):
+                f.write(payload.get("payload", "") + "\n")
+            else:
+                f.write(str(payload) + "\n")
 
 
-def export_html(payloads, filepath, args):
-    """Export to HTML report - TODO: Implement"""
-    pass
+# ===============================
+# OWASP ZAP Export (Simulation)
+# ===============================
+
+def export_zap(payloads, filepath):
+    """
+    Export payload list compatible with
+    OWASP ZAP offline payload import.
+    """
+
+    with open(filepath, "w", encoding="utf-8") as f:
+        for payload in payloads:
+            if isinstance(payload, dict):
+                f.write(payload.get("payload", "") + "\n")
+            else:
+                f.write(str(payload) + "\n")
