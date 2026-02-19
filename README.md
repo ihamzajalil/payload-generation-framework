@@ -64,12 +64,42 @@ python main.py --module sqli --db postgresql
 ```
 **Command Injection (CMDi)**
 ```bash
-# Linux-based patterns using semicolon or pipe separators
+# Linux-based patterns (separators + example templates; default OS)
 python main.py --module cmdi --os linux
 
-# Windows-based patterns with Base64 encoding
-python main.py --module cmdi --os windows --encode base64
+# Windows-based patterns
+python main.py --module cmdi --os windows
+
+# Verbose: show "why filters fail" and defense notes
+python main.py --module cmdi --os linux --verbose
+
+# With URL encoding (e.g. %3B for ;)
+python main.py --module cmdi --os linux --encode url
+
+# Export to JSON or TXT catalog
+python main.py --module cmdi --os windows --export json --output output
+python main.py --module cmdi --os linux --export txt
+
+# Limit payload count
+python main.py --module cmdi --os linux --limit 5
 ```
+
+### CMDi-specific flags
+
+| Flag        | Values           | Description                                                                 |
+|-------------|------------------|-----------------------------------------------------------------------------|
+| `--module`  | `cmdi`           | Run the Command Injection (pattern-based) module.                         |
+| `--os`      | `linux`, `windows` | Target OS. Controls separators and example patterns (default: `linux`). |
+| `--encode`  | `url`, `base64`, `hex` | Encode payload strings (e.g. URL-encode `;` as `%3B`).                 |
+| `--verbose` | —                | Show context, description, **why filters fail**, and **defense** per payload. |
+| `--export`  | `json`, `txt`    | Export payload catalog (includes filter_fail and defense in TXT).           |
+| `--output`  | directory        | Where to write exported files (default: `output/`).                         |
+| `--limit`   | number           | Limit number of payloads (e.g. `--limit 5`).                                 |
+| `--quiet`   | —                | Print only raw payload strings (no headers or extra info).                  |
+| `--no-color`| —                | Disable colored output.                                                     |
+
+CMDi payloads are **templates only** (no execution). All entries are labeled as `[TEMPLATE - DO NOT EXECUTE]` where applicable.
+
 # Common Options
 | Option       | Description                                               |
 |--------------|-----------------------------------------------------------|

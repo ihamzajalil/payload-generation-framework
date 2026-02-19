@@ -88,11 +88,15 @@ def export_txt(payloads, filepath):
                 context = payload.get("context", "")
                 description = payload.get("description", "")
                 module = payload.get("module", "")
+                filter_fail = payload.get("filter_fail", "")
+                defense = payload.get("defense", "")
             else:
                 payload_str = str(payload)
                 context = ""
                 description = ""
                 module = ""
+                filter_fail = ""
+                defense = ""
 
             f.write(f"[{idx:02d}] {payload_str}\n")
 
@@ -102,6 +106,10 @@ def export_txt(payloads, filepath):
                 f.write(f"     Context: {context}\n")
             if description:
                 f.write(f"     Info   : {description}\n")
+            if filter_fail:
+                f.write(f"     Why filters fail: {filter_fail}\n")
+            if defense:
+                f.write(f"     Defense: {defense}\n")
 
             f.write("-" * 70 + "\n")
 

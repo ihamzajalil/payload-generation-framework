@@ -49,6 +49,12 @@ def display_payloads(payloads, args):
                         print(f"      Context: {context}")
                     if description:
                         print(f"      Info: {description}")
+                    filter_fail = payload.get("filter_fail", "")
+                    if filter_fail:
+                        print(f"      Why filters fail: {filter_fail}")
+                    defense = payload.get("defense", "")
+                    if defense:
+                        print(f"      Defense: {defense}")
                     print()
         else:
             if args.quiet:
